@@ -48,9 +48,37 @@ ex ()
 autoload -Uz compinit promptinit
 compinit
 
-# Plguins
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Plugins
+# # Define a local directory to store plugins
+ZSH_PLUGIN_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh-plugins"
+mkdir -p "$ZSH_PLUGIN_DIR"
+
+# Function to fetch and source plugins dynamically
+load_plugin() {
+    local repo_url="$1"
+    local plugin_name="${repo_url##*/}"
+    local target_dir="$ZSH_PLUGIN_DIR/$plugin_name"
+    local init_script="$target_dir/$plugin_name.zsh"
+
+    # Clone if the directory doesn't exist
+    if [ ! -d "$target_dir" ]; then
+        echo "Installing plugin $plugin_name from GitHub..."
+        git clone --depth 1 "$repo_url" "$target_dir"
+    fi
+
+    # Source the plugin script
+    if [ -f "$init_script" ]; then
+        source "$init_script"
+    else
+        # Fallback for plugins where the main script doesn't match the folder name exactly
+        local fallback=$(find "$target_dir" -maxdepth 1 -name "*.plugin.zsh" -o -name "*.zsh" | head -n 1)
+        [ -n "$fallback" ] && source "$fallback"
+    fi
+}
+
+# Load your plugins directly from GitHub
+load_plugin "https://github.com/zsh-users/zsh-syntax-highlighting"
+load_plugin "https://github.com/zsh-users/zsh-autosuggestions"
 
 # case insensitive path-completion
 # NOTE doesnt work with autosuggest tab key binding
