@@ -171,6 +171,11 @@ alias outdated="paru -Sy && paru -Qu"
 alias resedue="paru -Qdt"
 alias clean="sudo pacman -Rns \$(paru -Qdtq)"
 
+# tmux
+alias t="tmux attach || tmux new-session"
+alias ta="tmux attach-session -t"  # Usage: ta project-name
+alias tl="tmux list-sessions"      # Quick overview of running sessions
+alias tk="tmux kill-session -t"    # Usage: tk project-name
 
 # ytdl
 alias ytv='yt-dlp --embed-subs --sub-lang en,hi,es --merge-output-format mp4\
