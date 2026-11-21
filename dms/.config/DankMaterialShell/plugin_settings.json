@@ -6,6 +6,26 @@
   },
   "dankKDEConnect": {
     "enabled": true,
-    "selectedDeviceId": "158175a577d34d52b8f77962837a659e"
+    "selectedDeviceId": "c388278e9ce54f3db7ffab45e5ec2fb6",
+    "scanSubdirectories": false
+  },
+  "dankNotepadModule": {
+    "enabled": true,
+    "style": "gruvbox"
+  },
+  "clipboardPlus": {
+    "enabled": true,
+    "listenClipboardWhileOpen": false,
+    "tabOrder": "clipboard,search,category,pinned,todo",
+    "tabOrderEnabled": "clipboard,search,category,pinned,todo",
+    "enableFullTextDecode": false,
+    "maxDecodedTextLength": 240,
+    "useDmsClipboard": true,
+    "todoEnabled": true,
+    "panelMarginLeft": 800,
+    "hidePanelBackground": false
+  },
+  "networkIndicator": {
+    "enabled": false
   }
 }
